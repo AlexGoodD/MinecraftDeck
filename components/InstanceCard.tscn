@@ -2,9 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dtsipwe3mhusy" path="res://scripts/instance_card.gd" id="1_wreho"]
 [ext_resource type="Texture2D" uid="uid://c24lwn6kgam2m" path="res://assets/icons/play.png" id="2_6eovk"]
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_6eovk"]
-load_path = "res://.godot/imported/default_cover.jpg-df510554422801ccf2316c57361915f8.ctex"
+[ext_resource type="Texture2D" uid="uid://c883csgbtyn0k" path="res://assets/covers/default_cover.png" id="3_cover"]
 
 [sub_resource type="Gradient" id="Gradient_6eovk"]
 offsets = PackedFloat32Array(0.005769231, 0.3846154, 0.72115386, 1)
@@ -29,7 +27,7 @@ layout_mode = 0
 offset_right = 320.0
 offset_bottom = 420.0
 mouse_filter = 2
-texture = SubResource("CompressedTexture2D_6eovk")
+texture = ExtResource("3_cover")
 expand_mode = 1
 stretch_mode = 6
 
