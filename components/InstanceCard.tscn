@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://cghghraijmist"]
+
+[ext_resource type="Script" uid="uid://dtsipwe3mhusy" path="res://scripts/instance_card.gd" id="1_wreho"]
+[ext_resource type="Texture2D" uid="uid://c24lwn6kgam2m" path="res://assets/icons/play.png" id="2_6eovk"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_6eovk"]
+load_path = "res://.godot/imported/default_cover.jpg-df510554422801ccf2316c57361915f8.ctex"
+
+[sub_resource type="Gradient" id="Gradient_6eovk"]
+offsets = PackedFloat32Array(0.005769231, 0.3846154, 0.72115386, 1)
+colors = PackedColorArray(0.02745098, 0.06666667, 0.105882354, 1, 0.02745098, 0.06666667, 0.105882354, 0.8, 0.02745098, 0.06666667, 0.105882354, 0.1254902, 0.02745098, 0.06666667, 0.105882354, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_6eovk"]
+gradient = SubResource("Gradient_6eovk")
+fill_from = Vector2(0, 1)
+fill_to = Vector2(0, 0)
+
+[node name="InstanceCard" type="Button" unique_id=329311033]
+custom_minimum_size = Vector2(320, 420)
+offset_right = 320.0
+offset_bottom = 420.0
+mouse_default_cursor_shape = 2
+script = ExtResource("1_wreho")
+
+[node name="Cover" type="TextureRect" parent="." unique_id=731177601]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 230)
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 420.0
+mouse_filter = 2
+texture = SubResource("CompressedTexture2D_6eovk")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="DarkOverlay" type="TextureRect" parent="." unique_id=1181651658]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_6eovk")
+expand_mode = 1
+
+[node name="ContentMargin" type="MarginContainer" parent="." unique_id=1146314242]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="ContentColumn" type="VBoxContainer" parent="ContentMargin" unique_id=695556966]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Spacer" type="Control" parent="ContentMargin/ContentColumn" unique_id=1200975120]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="InformationRow" type="HBoxContainer" parent="ContentMargin/ContentColumn" unique_id=1694778897]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Icon" type="TextureRect" parent="ContentMargin/ContentColumn/InformationRow" unique_id=854792652]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="TextColumn" type="VBoxContainer" parent="ContentMargin/ContentColumn/InformationRow" unique_id=1684532477]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TitleLabel" type="Label" parent="ContentMargin/ContentColumn/InformationRow/TextColumn" unique_id=1659694125]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Better Minecraft"
+autowrap_mode = 3
+
+[node name="MetadataLabel" type="Label" parent="ContentMargin/ContentColumn/InformationRow/TextColumn" unique_id=1992270248]
+unique_name_in_owner = true
+modulate = Color(0.72156864, 0.7529412, 0.7921569, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "1.20.1 Fabric"
+
+[node name="PlayHint" type="PanelContainer" parent="ContentMargin/ContentColumn" unique_id=861421001]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="PlayMargin" type="MarginContainer" parent="ContentMargin/ContentColumn/PlayHint" unique_id=1887387526]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+
+[node name="PlayRow" type="HBoxContainer" parent="ContentMargin/ContentColumn/PlayHint/PlayMargin" unique_id=1622029629]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PlayTexture" type="TextureRect" parent="ContentMargin/ContentColumn/PlayHint/PlayMargin/PlayRow" unique_id=1009270770]
+custom_minimum_size = Vector2(25, 25)
+custom_maximum_size = Vector2(25, 25)
+layout_mode = 2
+texture = ExtResource("2_6eovk")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Label" type="Label" parent="ContentMargin/ContentColumn/PlayHint/PlayMargin/PlayRow" unique_id=816440307]
+layout_mode = 2
+text = "JUGAR"
