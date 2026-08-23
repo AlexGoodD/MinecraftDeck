@@ -21,3 +21,6 @@ mono_crash.*.json
 
 # Generated Android build template
 /android/
+
+# Local exports and release artifacts
+/dist/
