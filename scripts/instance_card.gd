@@ -3,6 +3,22 @@ extends Button
 
 signal play_requested(instance_id: String)
 
+const DEFAULT_METADATA := "Instancia de Prism"
+const UNFOCUSED_COLOR := Color(0.86, 0.89, 0.93, 1.0)
+const FOCUSED_COLOR := Color.WHITE
+const FOCUS_SCALE := Vector2(1.025, 1.025)
+const ANIMATION_DURATION := 0.12
+
+const CARD_STYLE_NORMAL_BG := Color("#101C28")
+const CARD_STYLE_NORMAL_BORDER := Color("#304252")
+const CARD_STYLE_HOVER_BG := Color("#142332")
+const CARD_STYLE_HOVER_BORDER := Color("#50708A")
+const CARD_STYLE_PRESSED_BG := Color("#0B1622")
+const CARD_STYLE_PRESSED_BORDER := Color("#72C7F5")
+const FOCUS_BORDER_COLOR := Color("#72C7F5")
+const FOCUS_SHADOW_COLOR := Color(0.45, 0.78, 0.96, 0.30)
+const CORNER_RADIUS := 16
+
 @onready var cover_texture: TextureRect = %Cover
 @onready var icon_texture: TextureRect = %Icon
 @onready var title_label: Label = %TitleLabel
@@ -25,31 +41,22 @@ func _ready() -> void:
 	_ignore_mouse_on_children(self)
 	_apply_styles()
 
-	modulate = Color(0.86, 0.89, 0.93, 1.0)
+	modulate = UNFOCUSED_COLOR
 
 	call_deferred("_update_pivot")
 
 
 func setup(data: Dictionary) -> void:
 	instance_id = str(data.get("id", ""))
+	title_label.text = str(data.get("name", instance_id))
+	metadata_label.text = str(data.get("metadata", DEFAULT_METADATA))
 
-	title_label.text = str(
-		data.get("name", instance_id)
-	)
-
-	metadata_label.text = str(
-		data.get("metadata", "Instancia de Prism")
-	)
-
-	var icon_path := str(data.get("icon_path", ""))
-	var cover_path := str(data.get("cover_path", ""))
-
-	var loaded_icon := _load_texture_from_path(icon_path)
+	var loaded_icon := _load_texture_from_path(str(data.get("icon_path", "")))
 
 	if loaded_icon != null:
 		icon_texture.texture = loaded_icon
 
-	var loaded_cover := _load_texture_from_path(cover_path)
+	var loaded_cover := _load_texture_from_path(str(data.get("cover_path", "")))
 
 	if loaded_cover != null:
 		cover_texture.texture = loaded_cover
@@ -57,39 +64,27 @@ func setup(data: Dictionary) -> void:
 
 func _on_pressed() -> void:
 	if instance_id.is_empty():
-		push_warning(
-			"La tarjeta no tiene un instance_id asignado."
-		)
+		push_warning("La tarjeta no tiene un instance_id asignado.")
 		return
 
 	play_requested.emit(instance_id)
 
+
 func _on_focus_entered() -> void:
 	z_index = 10
-
-	_animate_card(
-		Vector2(1.025, 1.025),
-		Color.WHITE
-	)
+	_animate_card(FOCUS_SCALE, FOCUSED_COLOR)
 
 
 func _on_focus_exited() -> void:
 	z_index = 0
-
-	_animate_card(
-		Vector2.ONE,
-		Color(0.86, 0.89, 0.93, 1.0)
-	)
+	_animate_card(Vector2.ONE, UNFOCUSED_COLOR)
 
 
 func _on_mouse_entered() -> void:
 	grab_focus()
 
 
-func _animate_card(
-	target_scale: Vector2,
-	target_color: Color
-) -> void:
+func _animate_card(target_scale: Vector2, target_color: Color) -> void:
 	if focus_tween != null:
 		focus_tween.kill()
 
@@ -98,19 +93,8 @@ func _animate_card(
 	focus_tween.set_trans(Tween.TRANS_QUAD)
 	focus_tween.set_ease(Tween.EASE_OUT)
 
-	focus_tween.tween_property(
-		self,
-		"scale",
-		target_scale,
-		0.12
-	)
-
-	focus_tween.tween_property(
-		self,
-		"modulate",
-		target_color,
-		0.12
-	)
+	focus_tween.tween_property(self, "scale", target_scale, ANIMATION_DURATION)
+	focus_tween.tween_property(self, "modulate", target_color, ANIMATION_DURATION)
 
 
 func _update_pivot() -> void:
@@ -119,57 +103,27 @@ func _update_pivot() -> void:
 
 func _apply_styles() -> void:
 	add_theme_stylebox_override(
-		"normal",
-		_create_card_style(
-			Color("#101C28"),
-			Color("#304252"),
-			1
-		)
+		"normal", _create_card_style(CARD_STYLE_NORMAL_BG, CARD_STYLE_NORMAL_BORDER, 1)
 	)
-
 	add_theme_stylebox_override(
-		"hover",
-		_create_card_style(
-			Color("#142332"),
-			Color("#50708A"),
-			1
-		)
+		"hover", _create_card_style(CARD_STYLE_HOVER_BG, CARD_STYLE_HOVER_BORDER, 1)
 	)
-
 	add_theme_stylebox_override(
-		"pressed",
-		_create_card_style(
-			Color("#0B1622"),
-			Color("#72C7F5"),
-			2
-		)
+		"pressed", _create_card_style(CARD_STYLE_PRESSED_BG, CARD_STYLE_PRESSED_BORDER, 2)
 	)
-
-	add_theme_stylebox_override(
-		"focus",
-		_create_focus_style()
-	)
+	add_theme_stylebox_override("focus", _create_focus_style())
 
 
 func _create_card_style(
-	background_color: Color,
-	border_color: Color,
-	border_width: int
+	background_color: Color, border_color: Color, border_width: int
 ) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
 
 	style.bg_color = background_color
 	style.border_color = border_color
 
-	style.border_width_left = border_width
-	style.border_width_top = border_width
-	style.border_width_right = border_width
-	style.border_width_bottom = border_width
-
-	style.corner_radius_top_left = 16
-	style.corner_radius_top_right = 16
-	style.corner_radius_bottom_left = 16
-	style.corner_radius_bottom_right = 16
+	style.set_border_width_all(border_width)
+	style.set_corner_radius_all(CORNER_RADIUS)
 
 	style.shadow_color = Color(0, 0, 0, 0.40)
 	style.shadow_size = 8
@@ -182,25 +136,12 @@ func _create_focus_style() -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
 
 	style.bg_color = Color(0, 0, 0, 0)
-	style.border_color = Color("#72C7F5")
+	style.border_color = FOCUS_BORDER_COLOR
 
-	style.border_width_left = 3
-	style.border_width_top = 3
-	style.border_width_right = 3
-	style.border_width_bottom = 3
+	style.set_border_width_all(3)
+	style.set_corner_radius_all(CORNER_RADIUS)
 
-	style.corner_radius_top_left = 16
-	style.corner_radius_top_right = 16
-	style.corner_radius_bottom_left = 16
-	style.corner_radius_bottom_right = 16
-
-	style.shadow_color = Color(
-		0.45,
-		0.78,
-		0.96,
-		0.30
-	)
-
+	style.shadow_color = FOCUS_SHADOW_COLOR
 	style.shadow_size = 12
 
 	return style
@@ -222,9 +163,8 @@ func _load_texture_from_path(path: String) -> Texture2D:
 		return load(path) as Texture2D
 
 	var image := Image.new()
-	var result := image.load(path)
 
-	if result != OK:
+	if image.load(path) != OK:
 		return null
 
 	return ImageTexture.create_from_image(image)
