@@ -11,8 +11,10 @@ Este es un proyecto de Godot 4.7 escrito principalmente en GDScript. Conserva la
 - Usa tipado estático en GDScript cuando sea posible.
 - Mantén el estilo existente: indentación con tabulaciones, nombres de funciones y variables en `snake_case`, clases en `PascalCase` y constantes en `CONSTANT_CASE`.
 - Evita editar manualmente archivos de escenas o recursos si el cambio puede realizarse de forma más segura desde el editor de Godot.
-- Antes de finalizar un cambio, abre el proyecto en la versión compatible de Godot y comprueba que no existan errores de análisis, recursos faltantes ni referencias rotas.
-- Si está disponible el ejecutable de Godot, valida el proyecto sin interfaz con `godot --headless --path . --editor --quit`.
+- Antes de finalizar un cambio, ejecuta `./tools/check.sh` y comprueba que no existan errores de análisis, recursos faltantes, referencias rotas ni pruebas fallidas.
+- Añade bajo `[Unreleased]` en `CHANGELOG.md` cualquier cambio observable para los usuarios.
+- Mantén `main` estable. Realiza el trabajo en una rama corta y abre un pull request antes de integrarlo.
+- Modifica la versión únicamente durante la preparación de un release con `./tools/start-release.sh`.
 
 ## Commits
 
@@ -54,6 +56,7 @@ Reglas clave:
 - Usa `BREAKING CHANGE:` en el pie cuando el cambio rompa compatibilidad.
 - Revisa `git diff --staged` antes de crear el commit y confirma que no incluya cachés, credenciales, binarios generados ni cambios ajenos.
 - No modifiques, reordenes ni descartes cambios existentes del usuario para preparar un commit.
+- No agregues trailers `Co-authored-by` ni atribuyas a Codex como coautor.
 - No hagas `push`, no crees un pull request ni alteres el historial sin autorización explícita del usuario.
 
 Ejemplos:
